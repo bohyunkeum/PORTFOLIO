@@ -144,21 +144,66 @@ img {
   display: flex;
   align-items: center;
   padding-top: var(--header-height);
+  overflow: hidden;
+}
+
+.hero-image-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  background-image: 
+    /* 소재공학적인 그라데이션 배경 */
+    linear-gradient(135deg, rgba(125, 211, 252, 0.15) 0%, rgba(184, 230, 211, 0.2) 50%, rgba(252, 231, 243, 0.15) 100%),
+    /* 미세 구조 패턴 */
+    url('data:image/svg+xml,<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="microstructure" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="2" fill="rgba(125,211,252,0.2)"/><circle cx="75" cy="25" r="1.5" fill="rgba(184,230,211,0.2)"/><circle cx="50" cy="50" r="2.5" fill="rgba(252,231,243,0.2)"/><circle cx="25" cy="75" r="1.5" fill="rgba(125,211,252,0.15)"/><circle cx="75" cy="75" r="2" fill="rgba(184,230,211,0.2)"/><path d="M 25 25 L 50 50 M 75 25 L 50 50 M 25 75 L 50 50 M 75 75 L 50 50" stroke="rgba(125,211,252,0.1)" stroke-width="0.5" fill="none"/></pattern><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(125,211,252,0.08)" stroke-width="0.5"/></pattern></defs><rect width="200" height="200" fill="url(%23microstructure)"/><rect width="200" height="200" fill="url(%23grid)"/></svg>');
+  background-size: cover, 300px 300px;
+  background-position: center, 0 0;
+  background-repeat: no-repeat, repeat;
+  filter: brightness(1.1) contrast(1.05);
+  /* 실제 소재공학 이미지를 사용하려면 아래 주석을 해제하고 이미지 경로를 지정하세요 */
+  /* background-image: url('images/materials-engineering.jpg'); */
+  /* background-size: cover; */
+  /* background-position: center; */
+  /* background-repeat: no-repeat; */
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.6) 100%),
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(125, 211, 252, 0.2), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(252, 231, 243, 0.15), transparent);
+  pointer-events: none;
 }
 
 .hero-bg {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(125, 211, 252, 0.25), transparent),
-    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(252, 231, 243, 0.3), transparent),
-    radial-gradient(ellipse 50% 30% at 0% 80%, rgba(255, 228, 214, 0.25), transparent);
+  z-index: 0;
   pointer-events: none;
 }
 
 .hero-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: rgba(125, 211, 252, 0.15);
+  color: #0369a1;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 20px;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(125, 211, 252, 0.3);
 }
 
 .hero-title {
@@ -176,8 +221,9 @@ img {
 .hero-desc {
   font-size: 1.125rem;
   color: var(--text-muted);
-  max-width: 420px;
+  max-width: 500px;
   margin-bottom: 2rem;
+  line-height: 1.7;
 }
 
 .btn {
@@ -283,24 +329,58 @@ img {
   justify-content: center;
   font-size: 2.5rem;
   font-weight: 700;
-  color: rgba(0, 0, 0, 0.1);
+  color: rgba(255, 255, 255, 0.9);
   transition: transform 0.5s;
+  position: relative;
+  overflow: hidden;
 }
 
 .project-card:hover .project-placeholder {
   transform: scale(1.05);
 }
 
+/* 용접 불꽃/스파크 테마 */
 .project-placeholder[data-theme="teal"] {
-  background: linear-gradient(135deg, #b8e6d3 0%, #a8e6cf 100%);
+  background: 
+    radial-gradient(circle at 30% 50%, rgba(255, 165, 0, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(255, 200, 0, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 50% 40%, rgba(255, 100, 0, 0.2) 0%, transparent 50%),
+    linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-image: 
+    url('data:image/svg+xml,<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="spark1"><stop offset="0%" stop-color="rgba(255,200,0,0.8)"/><stop offset="100%" stop-color="transparent"/></radialGradient><radialGradient id="spark2"><stop offset="0%" stop-color="rgba(255,165,0,0.6)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs><circle cx="60" cy="80" r="15" fill="url(%23spark1)"/><circle cx="140" cy="100" r="12" fill="url(%23spark2)"/><circle cx="100" cy="60" r="10" fill="url(%23spark1)"/><circle cx="80" cy="120" r="8" fill="rgba(255,200,0,0.5)"/><circle cx="120" cy="140" r="6" fill="rgba(255,165,0,0.4)"/></svg>');
+  background-size: cover, 150px 150px;
+  background-position: center, 0 0;
+  background-repeat: no-repeat, repeat;
 }
 
+/* 용접 아크/전기 아크 테마 */
 .project-placeholder[data-theme="amber"] {
-  background: linear-gradient(135deg, #ffe4d6 0%, #ffd4b8 100%);
+  background: 
+    radial-gradient(ellipse at 50% 50%, rgba(125, 211, 252, 0.5) 0%, rgba(59, 130, 246, 0.3) 30%, transparent 70%),
+    radial-gradient(ellipse at 30% 40%, rgba(147, 51, 234, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 60%, rgba(99, 102, 241, 0.3) 0%, transparent 50%),
+    linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-image: 
+    url('data:image/svg+xml,<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="arc1"><stop offset="0%" stop-color="rgba(125,211,252,0.9)"/><stop offset="50%" stop-color="rgba(59,130,246,0.5)"/><stop offset="100%" stop-color="transparent"/></radialGradient><radialGradient id="arc2"><stop offset="0%" stop-color="rgba(147,51,234,0.7)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs><ellipse cx="100" cy="100" rx="40" ry="60" fill="url(%23arc1)"/><ellipse cx="100" cy="100" rx="25" ry="40" fill="url(%23arc2)"/><path d="M 100 40 Q 80 80 100 100 Q 120 120 100 160" stroke="rgba(125,211,252,0.6)" stroke-width="2" fill="none"/></svg>');
+  background-size: cover, 200px 200px;
+  background-position: center, 0 0;
+  background-repeat: no-repeat, repeat;
 }
 
+/* 용접 비드/용접선 테마 */
 .project-placeholder[data-theme="coral"] {
-  background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+  background: 
+    linear-gradient(90deg, transparent 0%, rgba(255, 200, 0, 0.3) 20%, rgba(255, 165, 0, 0.4) 50%, rgba(255, 200, 0, 0.3) 80%, transparent 100%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 200, 0, 0.2) 0%, transparent 70%),
+    linear-gradient(135deg, #1e1e2e 0%, #2d2d44 50%, #3d3d5c 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%;
+  background-image: 
+    url('data:image/svg+xml,<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bead1"><stop offset="0%" stop-color="rgba(255,200,0,0.8)"/><stop offset="50%" stop-color="rgba(255,165,0,0.6)"/><stop offset="100%" stop-color="transparent"/></linearGradient><radialGradient id="bead2"><stop offset="0%" stop-color="rgba(255,200,0,0.9)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs><path d="M 20 100 Q 50 80 100 100 T 180 100" stroke="url(%23bead1)" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="50" cy="100" r="6" fill="url(%23bead2)"/><circle cx="100" cy="100" r="8" fill="url(%23bead2)"/><circle cx="150" cy="100" r="6" fill="url(%23bead2)"/><path d="M 20 100 Q 50 80 100 100 T 180 100" stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none"/></svg>');
+  background-size: cover, 250px 250px;
+  background-position: center, 0 0;
+  background-repeat: no-repeat, repeat;
 }
 
 .project-info {
