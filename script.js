@@ -72,9 +72,9 @@
     toast.textContent = text;
     toast.style.cssText =
       'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);' +
-      'background:#1e1e24;color:#f4f4f5;padding:12px 20px;border-radius:12px;' +
-      'font-size:0.9rem;z-index:1000;box-shadow:0 10px 40px rgba(0,0,0,0.4);' +
-      'border:1px solid rgba(255,255,255,0.08);';
+      'background:#ffffff;color:#1a1a1a;padding:12px 20px;border-radius:12px;' +
+      'font-size:0.9rem;z-index:1000;box-shadow:0 10px 40px rgba(0,0,0,0.15);' +
+      'border:1px solid rgba(0,0,0,0.08);';
     document.body.appendChild(toast);
 
     setTimeout(function () {
@@ -91,9 +91,9 @@
   if (header) {
     window.addEventListener('scroll', function () {
       if (window.scrollY > 50) {
-        header.style.background = 'rgba(15, 15, 18, 0.95)';
+        header.style.background = 'rgba(255, 255, 255, 0.95)';
       } else {
-        header.style.background = 'rgba(15, 15, 18, 0.85)';
+        header.style.background = 'rgba(255, 255, 255, 0.85)';
       }
     });
   }
